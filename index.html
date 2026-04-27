@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinematic Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    height:100vh;
+    overflow:hidden;
+    font-family:'Dancing Script', cursive;
+    background: radial-gradient(circle,#fff0f3,#ffc2d1);
+}
+
+/* PARALLAX LAYER */
+.layer {
+    position:absolute;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+/* SPARKLE */
+.sparkle {
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0.6;
+    filter:blur(1px);
+    animation:sparkle 4s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    0%,100% { opacity:0.2; transform:scale(1); }
+    50% { opacity:1; transform:scale(2); }
+}
+
+/* LANDING */
+.landing {
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:3;
+    transition:1s;
+}
+
+.landing img {
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:20px;
+    box-shadow:0 0 30px rgba(255,77,109,0.5);
+}
+
+.btn-masuk {
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 0 20px rgba(255,77,109,0.7);
+}
+
+/* MAIN */
+.main {
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transition:1s;
+}
+
+.card {
+    background:rgba(255,255,255,0.85);
+    padding:40px;
+    border-radius:30px;
+    backdrop-filter:blur(15px);
+}
+
+.nama-container {
+    font-size:2.5rem;
+    color:#c9184a;
+    font-family:'Playfair Display', serif;
+}
+
+/* LOVE */
+.love {
+    position:absolute;
+    bottom:-120px;
+    animation:floatUp ease-in-out forwards;
+    pointer-events:none;
+    filter:blur(0.3px);
+}
+
+.love img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    clip-path: polygon(
+        50% 15%,61% 5%,75% 5%,85% 15%,
+        85% 30%,75% 45%,50% 70%,
+        25% 45%,15% 30%,15% 15%,25% 5%,39% 5%
+    );
+    box-shadow:0 0 25px rgba(255,77,109,0.5);
+}
+
+/* FLOAT */
+@keyframes floatUp {
+    0% { transform:translateY(0) translateX(0); opacity:0; }
+    10% { opacity:1; }
+    50% { transform:translateY(-50vh) translateX(30px); opacity:0.4; }
+    100% { transform:translateY(-110vh) translateX(-30px); opacity:0; }
+}
+
+/* BURST */
+.burst {
+    position:absolute;
+    animation:burst 1s forwards;
+}
+
+@keyframes burst {
+    to {
+        transform:translate(var(--x), var(--y));
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layer" id="sparkLayer"></div>
+
+<div class="landing" id="landing">
+    <img src="gambar.jpeg">
+    <button class="btn-masuk" onclick="masuk()">Masuk ❤️</button>
+</div>
+
+<div class="main" id="main">
+    <div class="card">
+        <div class="nama-container">rizzy & zilaa</div>
+    </div>
+</div>
+
+<audio id="musik" loop>
+    <source src="musik.mpeg" type="audio/mpeg">
+</audio>
+
+<script>
+
+// SPARKLE
+for(let i=0;i<40;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.animationDuration=(3+Math.random()*3)+"s";
+    document.getElementById("sparkLayer").appendChild(s);
+}
+
+// MUSIK
+function masuk() {
+    let musik=document.getElementById("musik");
+    musik.volume=0;
+    musik.play();
+
+    let v=0;
+    let fade=setInterval(()=>{
+        if(v<1){ v+=0.05; musik.volume=v; }
+        else clearInterval(fade);
+    },200);
+
+    document.getElementById("landing").style.opacity="0";
+    setTimeout(()=>{
+        document.getElementById("landing").style.display="none";
+        document.getElementById("main").style.opacity="1";
+    },800);
+}
+
+// LOVE FLOAT
+function mulaiLove(){
+    const gambar=[
+        "gambar1.jpeg","gambar2.jpeg","gambar3.jpeg",
+        "gambar4.jpeg","gambar5.jpeg","gambar6.jpeg",
+        "gambar7.jpeg","gambar8.jpeg"
+    ];
+
+    setInterval(()=>{
+        let love=document.createElement("div");
+        love.className="love";
+
+        let img=document.createElement("img");
+        img.src=gambar[Math.floor(Math.random()*gambar.length)];
+        love.appendChild(img);
+
+        love.style.left=Math.random()*100+"vw";
+
+        let size=140+Math.random()*60;
+        love.style.width=size+"px";
+        love.style.height=size+"px";
+
+        love.style.animationDuration=(5+Math.random()*3)+"s";
+
+        document.body.appendChild(love);
+    },250);
+}
+
+// BURST EFFECT
+document.addEventListener("click",(e)=>{
+    for(let i=0;i<8;i++){
+        let b=document.createElement("div");
+        b.className="burst";
+
+        let img=document.createElement("img");
+        img.src="gambar"+(1+Math.floor(Math.random()*8))+".jpeg";
+        img.style.width="40px";
+        img.style.height="40px";
+
+        b.appendChild(img);
+
+        b.style.left=e.clientX+"px";
+        b.style.top=e.clientY+"px";
+
+        b.style.setProperty("--x",(Math.random()*200-100)+"px");
+        b.style.setProperty("--y",(Math.random()*200-100)+"px");
+
+        document.body.appendChild(b);
+
+        setTimeout(()=>b.remove(),1000);
+    }
+});
+
+window.onload=mulaiLove;
+</script>
+
+</body>
+</html>
